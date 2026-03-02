@@ -1,0 +1,300 @@
+html, body {
+    max-width: 100%;
+    overflow-x: hidden; /* Corta cualquier contenido que se salga a los lados */
+    position: relative;
+}
+:root {
+    --azul-nic: #0067b1;
+    --azul-claro: #f0f7ff;
+    --blanco: #ffffff;
+    --texto: #333;
+    --transicion: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--blanco);
+    /* background-image: radial-gradient(var(--azul-nic) 0.5px, transparent 0.5px); */
+    background-size: 30px 30px;
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--azul-nic);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand { display: flex; align-items: center; gap: 15px; }
+.nav-logo { height: 40px; }
+.brand-link { color: white; text-decoration: none; font-weight: 800; letter-spacing: 2px; font-size: 1.2rem; }
+
+.nav-right-group { display: flex; align-items: center; gap: 30px; }
+.nav-menu { list-style: none; display: flex; gap: 20px; }
+.nav-menu li a { color: white; text-decoration: none; text-transform: uppercase; font-weight: 600; font-size: 0.9rem; }
+
+/* HEADER */
+.header-simple { text-align: center; padding: 60px 20px; }
+.header-simple h1 { font-size: 4rem; text-transform: uppercase; letter-spacing: 5px; color: var(--azul-nic); }
+.header-simple p { font-style: italic; color: #666; margin-top: 10px; }
+
+/* CONTENEDOR */
+.container { flex: 1; max-width: 900px; margin: 0 auto; padding: 20px; width: 100%; }
+
+/* CENTRADO DE SECCIONES ABIERTAS */
+.seccion-abierta { text-align: center; margin-bottom: 50px; }
+.titulo-seccion-abierta { font-size: 2.5rem; color: var(--azul-nic); text-transform: uppercase; margin-bottom: 20px; }
+
+/* IMÁGENES Y CAPTIONS */
+.image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 25px auto;
+   width: fit-content; /* Esto es clave: el marco se ajusta a la imagen */
+    transition: box-shadow 0.4s ease;
+}
+/* --- CLASES DE TAMAÑO ESPECÍFICO --- */
+
+/* Imagen Pequeña (ej: un retrato pequeño) */
+.img-small {
+    max-width: 350px !important;
+}
+.img-infan{
+    max-width: 250px !important;
+}
+
+/* Imagen Mediana (el estándar que ya tienes) */
+.img-med {
+    max-width: 450px !important;
+}
+
+/* Imagen Grande (ej: una foto grupal o de contexto) */
+.img-large {
+    max-width: 700px !important;
+}
+
+.image-wrapper:hover { box-shadow: 0 20px 50px rgba(0, 103, 177, 0.25); }
+.focus-img { width: 100%; max-width: 200px; border-radius: 10px; display: block; }
+
+.img-caption {
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: var(--azul-claro);
+    color: var(--azul-nic);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 103, 177, 0.1);
+}
+
+/* ACORDEONES (SISTEMA DE ANIMACIÓN) */
+.acordeon { background: white; border: 2px solid var(--azul-claro); border-radius: 15px; margin-bottom: 20px; overflow: hidden; }
+.acordeon summary { padding: 20px; font-size: 1.4rem; font-weight: bold; cursor: pointer; color: var(--azul-nic); text-transform: uppercase; list-style: none; text-align: center; outline: none; }
+
+.acordeon-content { 
+    display: grid; 
+    grid-template-rows: 0fr; 
+    transition: grid-template-rows 0.5s ease-out, padding 0.5s ease-out; 
+    padding: 0 30px; 
+}
+
+.acordeon[open] .acordeon-content { 
+    grid-template-rows: 1fr; 
+    padding-top: 20px; 
+    padding-bottom: 30px; 
+    visibility: visible; /* Asegura visibilidad */
+}
+
+.acordeon-inner { 
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    width: 100%; /* Añade esto para que el video tenga una referencia de ancho */
+}
+
+.bio-paragraph { 
+    font-size: 1.1rem; 
+    line-height: 1.8; 
+    text-align: justify; 
+    text-align-last: center; 
+    margin-bottom: 20px;
+    max-width: 100%;
+}
+
+/* FOOTER */
+footer { background: var(--azul-nic); color: white; text-align: center; padding: 40px; margin-top: auto; }
+
+/* MENÚ MÓVIL */
+.menu-toggle {
+    display: none; /* Se oculta en escritorio */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001; /* Por encima del menú */
+}
+
+/* Las 3 rayitas */
+.menu-toggle span {
+    width: 30px;
+    height: 3px;
+    background-color: var(--blanco); /* Color blanco para que resalte sobre el fondo negro */
+    border-radius: 10px;
+    transition: all 0.3s linear;
+}
+
+/* --- MEDIA QUERY PARA MÓVILES --- */
+@media (max-width: 850px) {
+    .menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 1100; /* Asegura que el botón esté siempre arriba */
+    }
+
+    .nav-right-group {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Escondido a la derecha */
+        width: 280px;  /* Ancho fijo para que no ocupe toda la pantalla */
+        height: fit-content;
+        background: var(--azul-nic); /* O el color que prefieras */
+        flex-direction: column;
+        justify-content: flex-start; /* Alineado arriba */
+        align-items: flex-start;
+        padding: 100px 30px; /* Espacio para que no choque con la X */
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        visibility: hidden;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    }
+
+    .nav-right-group.active {
+        right: 0;
+        visibility: visible;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+    }
+
+    .nav-menu li a {
+        font-size: 1.1rem;
+        display: block;
+        width: 100%;
+    }
+}
+/* Estilo para poemas o citas artísticas */
+.poema {
+    font-family: 'Georgia', serif; /* Una fuente con serifa se ve más clásica para poemas */
+    font-style: italic;            /* Esto lo hace cursivo */
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #444;                   /* Un gris oscuro suave */
+    text-align: center;
+    margin: 30px auto;
+    padding: 20px;
+    border-left: 3px solid var(--primario-negro); /* Una línea decorativa lateral */
+    max-width: 80%;
+    background-color: #fcfcfc;     /* Un fondo apenas distinto para resaltar */
+}
+
+/* Si quieres que los títulos de los poemas también sean cursivos */
+.poema-titulo {
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* --- ESTILOS PARA EL VIDEO DE YOUTUBE (CORREGIDO) --- */
+
+.youtube-wrapper {
+    width: 100%;
+    max-width: 800px; /* Ancho ideal para PC */
+    background: #0067b1;
+    padding: 10px;
+    border-radius: 20px;
+    margin: 20px auto;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    width: 100%; 
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Ajuste para el texto debajo del video */
+.youtube-wrapper .img-caption {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--azul-nic);
+    margin-top: 15px;
+    display: inline-block;
+}
+/* FIN DEL ARCHIVO - NO AÑADAS MÁS LLAVES AQUÍ */
+/* --- ESTILO PARA LISTAS CON VIÑETAS --- */
+.lista-bonita {
+    list-style: none; /* Quitamos el punto por defecto para poner uno más bonito */
+    padding: 0;
+    margin: 20px 0;
+    text-align: left; /* Alineamos el texto a la izquierda para mejor lectura */
+    max-width: 600px; /* Evita que la lista sea demasiado ancha */
+}
+
+.lista-bonita li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 25px; /* Espacio para la viñeta personalizada */
+    color: var(--texto);
+}
+
+/* Creamos una viñeta personalizada con el color azul nic */
+.lista-bonita li::before {
+    content: "•"; /* Puedes usar un círculo o un guión */
+    color: var(--azul-nic);
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
